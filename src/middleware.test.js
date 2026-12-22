@@ -33,9 +33,7 @@ describe('setCspHeader', () => {
       include_subdomains: true,
       endpoints: [{ url: REPORT_URL }],
     });
-    expect(headers['Reporting-Endpoints']).toBe(
-      `csp-endpoint="${REPORT_URL}"`,
-    );
+    expect(headers['Reporting-Endpoints']).toBe(`csp-endpoint="${REPORT_URL}"`);
   });
 
   it('points NEL at the Report-To group', () => {
