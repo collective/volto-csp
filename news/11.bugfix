@@ -1,0 +1,1 @@
+Fix the `Report-To` header, which was invalid JSON, so browsers ignored it and sent no `NEL` reports. @instification

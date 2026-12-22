@@ -67,7 +67,12 @@ const setCspHeader = (req, res, store, criticalCss = null) => {
   if (cspReport) {
     res.setHeader(
       'Report-To',
-      `{"group": "csp-endpoint", "max_age": 10886400, "endpoints":[{"url": "${cspReport}", "include_subdomains":true]}`,
+      JSON.stringify({
+        group: 'csp-endpoint',
+        max_age: 10886400,
+        include_subdomains: true,
+        endpoints: [{ url: cspReport }],
+      }),
     );
     res.setHeader('Reporting-Endpoints', `csp-endpoint="${cspReport}"`);
 
